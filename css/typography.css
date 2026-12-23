@@ -120,7 +120,7 @@
     --size-desktop: var(--number-1920);
     --size-content: var(--number-1440);
     --size-header: var(--number-86);
-    --size-button: var(--number-56);
+    --size-button: var(--number-44);
     --size-hero: var(--number-1080);
     --size-page-hero: var(--number-500);
     --space-page-hero-top: var(--number-88);
@@ -131,8 +131,8 @@
     --line-heading: var(--number-42);
     --line-card: var(--number-34);
     --line-lead: var(--number-32);
-    --line-nav: var(--number-28);
-    --line-body: var(--number-32);
+    --line-nav: var(--number-26);
+    --line-body: var(--number-28);
     --line-label: var(--number-24);
     --line-caption: var(--number-20);
     --line-decor: var(--number-18);
@@ -142,9 +142,9 @@
     --type-subsection: var(--number-46);
     --type-heading: var(--number-32);
     --type-card: var(--number-26);
-    --type-lead: var(--number-22);
-    --type-nav: var(--number-20);
-    --type-body: var(--number-18);
+    --type-lead: var(--number-16);
+    --type-nav: var(--number-18);
+    --type-body: var(--number-16);
     --type-label: var(--number-16);
     --type-caption: var(--number-14);
     --type-decor: var(--number-12);
@@ -211,14 +211,14 @@ form label, .affinity-options strong { font-size: var(--type-label); font-weight
 .hero-inner { padding-top: max(136px, 18vh); }
 .hero { min-height: 820px; }
 @media (max-width: 1100px) {
-    :root { --type-display: 90px; --type-page: 46px; --type-section: 40px; --type-subsection: 36px; --type-heading: 28px; --type-card: 22px; --type-lead: 20px; --type-nav: 16px; --type-body: 16px; --type-label: 16px; }
+    :root { --type-display: 90px; --type-page: 46px; --type-section: 40px; --type-subsection: 36px; --type-heading: 28px; --type-card: 22px; --type-lead: 16px; --type-nav: 18px; --type-body: 16px; --type-label: 16px; }
     .header nav { gap: 16px; }
     .brand small { font-size: 10px; }
     .event-banner-copy { padding: 24px; max-width: 95%; }
     .event-panel > div:first-child { max-width: 60%; }
 }
 @media (max-width: 767px) {
-    :root { --type-display: clamp(52px, 13vw, 90px); --type-page: 36px; --type-section: 34px; --type-subsection: 32px; --type-heading: 26px; --type-card: 22px; --type-lead: 18px; }
+    :root { --type-display: clamp(52px, 13vw, 90px); --type-page: 36px; --type-section: 34px; --type-subsection: 32px; --type-heading: 26px; --type-card: 22px; --type-lead: 16px; }
     .brand small { font-size: 8px; }
     .hero { min-height: 900px; }
     .hero-inner { padding-top: 140px; }

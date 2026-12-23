@@ -27,13 +27,6 @@ selectAll('dialog').forEach((d) => {
         }
     });
     d.addEventListener('close', () => {
-        if (d.id === 'login-modal') {
-            select('#nickname').setCustomValidity('');
-            select('#password').value = '';
-            select('#password').type = 'password';
-            select('#password-toggle').textContent = '보기';
-            select('#password-toggle').setAttribute('aria-label', '비밀번호 보기');
-        }
         returnFocus?.focus();
     });
 });
@@ -115,72 +108,40 @@ function story() {
     );
 }
 selectAll('[data-story]').forEach((b) => b.addEventListener('click', story));
-selectAll('[data-start]').forEach((b) =>
-    b.addEventListener('click', () => {
-        content(
-            '새로운 전장을 준비하고 있습니다',
-            'GAME PREVIEW',
-            '<p>아르카나는 현재 게임 소개 페이지로 제작되었습니다. 실제 카드 대전, 클라이언트 다운로드, 서버 연결은 아직 제공하지 않습니다.</p><p>먼저 몬스터 도감에서 소환할 존재를 만나거나, 게임 가이드에서 전투 콘셉트를 살펴보세요.</p><button class="button gold" id="go-guide">게임 가이드 살펴보기 ↗</button>'
-        );
-        select('#go-guide').addEventListener('click', () => {
-            select('#content-modal').close();
-            if (select('#guide')) select('#guide').scrollIntoView({ behavior: 'smooth' });
-            else location.href = 'guide.html';
-        });
-    })
-);
-let nickname = '';
-try {
-    nickname = sessionStorage.getItem('arcana-nickname') || '';
-} catch {}
+// 게임 시작은 로그인 여부에 따라 별도 페이지로 연결됩니다.
+function loginPage() {
+    const from = location.pathname.split('/').pop() || 'index.html';
+    return 'login.html?from=' + encodeURIComponent(from + location.search);
+}
+function startGame() {
+    if (!ArcanaAuth.isLoggedIn()) {
+        content('로그인이 필요합니다.', 'ARCANA',
+            '<p>소환사님의 계정으로 로그인한 뒤 전장에 진입할 수 있습니다.</p>' +
+            '<a class="button gold full" id="go-login">로그인하기 <span aria-hidden="true">↗</span></a>');
+        select('#go-login').href = loginPage();
+        return;
+    }
+    selectAll('[data-start]').forEach((b) => { b.disabled = true; });
+    toast('전장에 진입합니다.');
+    setTimeout(() => location.assign('maintenance.html'), 900);
+}
+selectAll('[data-start]').forEach((b) => b.addEventListener('click', startGame));
 function updateLogin() {
+    const loggedIn = ArcanaAuth.isLoggedIn();
     selectAll('[data-login]').forEach((b) => {
-        b.textContent = nickname ? nickname + ' · 로그아웃' : '로그인 ↗';
-        b.title = nickname ? '클릭하여 체험 로그아웃' : '로그인창 열기';
+        b.textContent = loggedIn ? '로그아웃' : '로그인 ↗';
+        b.title = loggedIn ? '체험 계정 로그아웃' : '로그인 페이지로 이동';
     });
 }
 updateLogin();
-selectAll('[data-login]').forEach((b) =>
-    b.addEventListener('click', () => {
-        if (nickname) {
-            nickname = '';
-            try {
-                sessionStorage.removeItem('arcana-nickname');
-            } catch {}
-            updateLogin();
-            toast('로그아웃되었습니다.');
-        } else openModal('login-modal');
-    })
-);
-function login(name) {
-    nickname = name;
-    try {
-        sessionStorage.setItem('arcana-nickname', name);
-    } catch {}
-    select('#login-form').reset();
-    select('#login-modal').close();
-    updateLogin();
-    toast(name + ' 소환사님, 환영합니다.');
-}
-select('#login-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = select('#nickname').value.trim();
-    if (name.length < 2) {
-        select('#nickname').setCustomValidity('공백을 제외한 두 글자 이상 입력해주세요.');
-        select('#nickname').reportValidity();
-        return;
-    }
-    login(name);
-});
-select('#nickname').addEventListener('input', () => select('#nickname').setCustomValidity(''));
-select('#guest-login').addEventListener('click', () => login('게스트'));
-select('#password-toggle').addEventListener('click', () => {
-    const input = select('#password');
-    const show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    select('#password-toggle').textContent = show ? '숨기기' : '보기';
-    select('#password-toggle').setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
-});
+window.addEventListener('pageshow', updateLogin);
+selectAll('[data-login]').forEach((b) => b.addEventListener('click', () => {
+    if (ArcanaAuth.isLoggedIn()) {
+        ArcanaAuth.logout();
+        updateLogin();
+        toast('로그아웃되었습니다.');
+    } else location.assign(loginPage());
+}));
 select('#affinity-open')?.addEventListener('click', () => openModal('affinity-modal'));
 selectAll('[data-affinity]').forEach((b) =>
     b.addEventListener('click', () => {

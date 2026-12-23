@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회원가입 | ARCANA</title>
+    <link href="icons/emblem.svg" rel="icon">
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/typography.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/auth-pages.js"></script>
+</head>
+<body class="auth-page">
+    <header class="auth-header">
+        <a aria-label="아르카나 홈" class="brand" href="index.html"><img alt="" src="icons/emblem.svg"><span>ARCANA<small>THE OATH OF RIFT</small></span></a>
+        <a href="index.html">홈페이지 돌아가기 ↗</a>
+    </header>
+    <main class="auth-main">
+        <div class="auth-art">
+            <div class="auth-art-copy">
+                <p class="eyebrow">YOUR FIRST OATH</p>
+                <h2>새로운 서약,<br>새로운 운명.</h2>
+                <p>당신만의 여정을 시작하세요.</p>
+            </div>
+        </div>
+        <section class="auth-content" aria-labelledby="signup-title">
+            <div class="auth-panel signup-panel">
+                <p class="eyebrow">BECOME A SUMMONER</p>
+                <h1 id="signup-title">회원가입</h1>
+                <p>소환사로서의 첫걸음을 준비하세요.</p>
+                <form id="signup-form" autocomplete="off">
+                    <label for="signup-id">아이디</label>
+                    <input id="signup-id" name="id" required minlength="4" maxlength="24" placeholder="4~24자의 체험용 아이디" autocomplete="off">
+                    <label for="signup-nickname">닉네임</label>
+                    <input id="signup-nickname" name="nickname" required minlength="2" maxlength="16" placeholder="2~16자의 소환사 이름" autocomplete="off">
+                    <label for="signup-password">비밀번호</label>
+                    <div class="password-wrap">
+                        <input id="signup-password" name="password" type="password" required minlength="8" placeholder="8자 이상" autocomplete="new-password">
+                        <button type="button" data-password-toggle="signup-password" aria-label="비밀번호 보기">보기</button>
+                    </div>
+                    <label for="signup-confirmation">비밀번호 확인</label>
+                    <input id="signup-confirmation" name="confirmation" type="password" required minlength="8" placeholder="비밀번호 다시 입력" autocomplete="new-password">
+                    <p class="form-note">체험용 회원가입입니다. 입력한 정보는 저장하거나 전송하지 않으며, 가입 완료 후 테스트 계정으로 로그인할 수 있습니다.</p>
+                    <button class="button gold full" type="submit">회원가입</button>
+                    <p class="auth-message" role="status" id="auth-message"></p>
+                </form>
+                <p class="auth-switch">이미 계정이 있으신가요? <a id="login-return" href="login.html">로그인</a></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

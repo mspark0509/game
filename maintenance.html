@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>전장 점검 | ARCANA</title>
+    <link href="icons/emblem.svg" rel="icon">
+    <link rel="preload" as="image" href="images/hero-maintenance.gif">
+    <link href="css/common.css" rel="stylesheet">
+    <link href="css/typography.css" rel="stylesheet">
+    <link href="css/auth.css" rel="stylesheet">
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/maintenance.js"></script>
+</head>
+<body class="loading-page">
+    <main class="loading-main">
+        <section class="maintenance-box" id="battle-loading" aria-live="polite">
+            <img src="icons/emblem.svg" alt="" class="maintenance-emblem">
+            <p class="eyebrow">ENTERING THE RIFT</p>
+            <h1>전장에 진입합니다.</h1>
+            <p>서약의 문을 열고 있습니다.</p>
+            <div class="battle-spinner" aria-hidden="true"></div>
+        </section>
+        <section class="maintenance-box" id="maintenance-panel" tabindex="-1" hidden>
+            <img src="icons/emblem.svg" alt="" class="maintenance-emblem">
+            <p class="eyebrow">ARCANA MAINTENANCE</p>
+            <h1>점검 중입니다.</h1>
+            <p>더 나은 전장을 준비하고 있습니다.<br>잠시 후 다시 찾아주세요.</p>
+            <a href="index.html" class="button gold">홈페이지 돌아가기 <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+</body>
+</html>
