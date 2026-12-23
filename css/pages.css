@@ -74,7 +74,7 @@
     display: block;
     position: relative;
     width: max-content;
-    margin: 35px 0 0;
+    margin: 35px auto 0;
     color: var(--gold);
     font-size: 12px;
     border-bottom: 1px solid var(--line);

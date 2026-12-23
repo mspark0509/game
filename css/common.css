@@ -679,11 +679,12 @@ em {
 
 .story {
     position: relative;
-    min-height: 660px;
+    min-height: 600px;
     padding: 110px 9% 80px;
     overflow: hidden;
     border-block: 1px solid var(--line);
     background: #0c151e;
+    text-align: center;
 }
 
 .story-bg {
@@ -739,6 +740,7 @@ em {
 
 .story-foot {
     display: flex;
+    justify-content: center;
     gap: 20px;
     align-items: center;
     position: relative;
@@ -761,6 +763,7 @@ em {
     color: var(--gold);
     letter-spacing: 4px;
 }
+
 
 .monsters {
     background: radial-gradient(ellipse at 30% 48%, #2a303033, transparent 60%), #141615;

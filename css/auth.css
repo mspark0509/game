@@ -268,7 +268,7 @@
 .hero-description,
 .page-heading>p:last-child,
 .section-description {
-    font-size: var(--type-body);
+    font-size: var(--type-nav);
     line-height: var(--line-body);
 }
 
