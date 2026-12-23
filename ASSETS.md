@@ -53,9 +53,9 @@ images/story-center.png: 내장 이미지 생성. 중앙 정렬 문구용으로 
 | 8.jpg 좌측 | characters/stinger.webp | 스팅거 (임시) |
 | 8.jpg 우측 | characters/vespera.webp | 베스페라 (임시) |
 
-- `hero-sunfall.webp`: 솔라리스의 최신 개별 원화 기반, 일식과 황금빛 성역 폐허.
-- `hero-verdant.webp`: 베르단트의 최신 개별 원화 기반, 생체 병기와 뿌리로 잠식된 요새.
-- `hero-bastion.webp`: 그리폰과 아이언혼의 최신 개별 원화 기반, 폭풍의 산악 방어선.
+- `hero-sunfall.webp`: 솔라리스의 개별 원화 기반, 거대한 행성과 황금빛 천체 유적.
+- `hero-verdant.webp`: 베르단트의 개별 원화 기반, 고대 밀림과 에메랄드빛 에너지.
+- `hero-bastion.webp`: 그리폰과 아이언혼의 개별 원화 기반, 화산 협곡과 산악 성채.
 - `card-back.webp`: 사용자 제공 카드 뒷면 원화의 금빛 날개·푸른 보석·금속 프레임을 유지하여 이미지 생성. 기존 ARCANA 워드마크로 변경.
 - `gameplay-card-detail.webp`, `gameplay-board.webp`: 기존 전장 원본에 새 카드와 영문 세리프 상세 정보를 구성한 정적 콘셉트 이미지 / 이전 버전 전장 UI 캡처(현재 미사용).
 - 기존 `hero-keyart.png`, `hero-maintenance.gif`, 서브 페이지 배경, 첫 이벤트를 제외한 이벤트 배너, `gameplay-table.png`, 이전 `monster-source.jpg` 및 `monsters-refined.png`는 삭제하거나 덮어쓰지 않았습니다.
@@ -70,6 +70,6 @@ images/story-center.png: 내장 이미지 생성. 중앙 정렬 문구용으로 
 - `gameplay-card-detail.webp`: 기존 gameplay-table.png 위에 동일한 카드 프레임과 현재 사이트 수치를 사용해 제작한 영문 상세 화면 정적 이미지.
 
 ## 메인 배너 최신 개편
-- `hero-sunfall.webp`, `hero-verdant.webp`, `hero-bastion.webp`: 기존 첫 번째 배너의 영화적 분위기와 원본에 맞춰 제작한 캐릭터 디자인을 참고해 첫 번째 배너의 캐릭터와 배경 비율을 기준으로 전신과 주변 전장이 함께 보이도록 새로 제작했습니다. 베르단트의 총은 원본 6.jpg와 개별 캐릭터 원화를 함께 참조했습니다. 배너 3장은 약 1672×941px 생성 원본 크기를 유지한 고품질 WebP입니다.
+- `hero-sunfall.webp`, `hero-verdant.webp`, `hero-bastion.webp`: 사용자가 제공한 캐릭터 원화와 첫 번째 천사 배너를 참고하여 제작한 새 이미지로 교체했습니다. 배너 2는 솔라리스, 배너 3은 베르단트, 배너 4는 아이언혼과 그리폰이며 캐릭터를 오른쪽에 배치하여 왼쪽의 기존 문구와 버튼 영역을 확보했습니다. 3장 모두 1672×941px 생성 원본 크기를 유지하고 고품질 WebP(품질 96)로 변환했습니다.
 - 첫 메인 배너 `hero-keyart.png`는 이전과 바이트 단위로 동일합니다.
 - `gameplay-card-detail.webp`는 기존 정적 전장 배경에 복원된 씨 슬러그 카드 원화를 반영하여 다시 렌더링했습니다.
