@@ -18,7 +18,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--white);
-    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', Arial, sans-serif;
+    font-family: var(--font-main);
     font-size: 15px;
     line-height: 1.65;
 }
@@ -116,14 +116,14 @@ em {
     height: 48px;
 }
 .brand span {
-    font-family: Georgia, serif;
+    font-family: var(--font-main);
     font-size: 26px;
     line-height: 1;
     letter-spacing: 4px;
 }
 .brand small {
     display: block;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-main);
     font-size: 7px;
     letter-spacing: 2.5px;
     margin-top: 8px;
@@ -236,7 +236,7 @@ em {
     font-size: 11px;
     letter-spacing: 3px;
     line-height: 1.7;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-main);
     font-weight: 500;
 }
 .hero .eyebrow {
@@ -259,7 +259,7 @@ em {
     letter-spacing: 1px;
 }
 .hero h1 {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: var(--font-main);
     font-weight: normal;
     font-size: clamp(70px, 8.5vw, 134px);
     letter-spacing: 9px;
@@ -317,7 +317,7 @@ em {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-main);
     font-size: 9px;
     letter-spacing: 2px;
     color: #9ea6a7;
@@ -373,7 +373,7 @@ em {
     color: var(--gold);
 }
 .tag {
-    font-family: Arial, sans-serif;
+    font-family: var(--font-main);
     font-size: 9px;
     color: var(--gold);
     letter-spacing: 1px;
@@ -458,8 +458,7 @@ em {
     bottom: 25px;
     left: 25px;
     font:
-        24px Georgia,
-        serif;
+        24px var(--font-main);
     letter-spacing: 2px;
     color: #e7d7b5;
 }
@@ -502,8 +501,7 @@ em {
 }
 .card-back span {
     font:
-        16px Georgia,
-        serif;
+        16px var(--font-main);
     letter-spacing: 3px;
     color: var(--gold);
     margin-top: 10px;
@@ -521,8 +519,7 @@ em {
 }
 .event-rune {
     font:
-        100px Georgia,
-        serif;
+        100px var(--font-main);
     color: #d6ba78;
     z-index: 1;
     letter-spacing: -12px;
@@ -625,8 +622,7 @@ em {
     right: 10%;
     top: 5%;
     font:
-        480px Georgia,
-        serif;
+        480px var(--font-main);
     color: #b8c6d407;
     -webkit-text-stroke: 1px #bdd9ea22;
     pointer-events: none;
@@ -638,8 +634,7 @@ em {
     position: relative;
     margin-top: 60px;
     font:
-        9px Arial,
-        sans-serif;
+        9px var(--font-main);
     letter-spacing: 2px;
     color: #8291a1;
 }
@@ -650,8 +645,7 @@ em {
 }
 .section-number {
     font:
-        16px Georgia,
-        serif;
+        16px var(--font-main);
     color: var(--gold);
     letter-spacing: 4px;
 }
@@ -712,8 +706,7 @@ em {
     position: absolute;
     bottom: 5px;
     font:
-        8px Arial,
-        sans-serif;
+        8px var(--font-main);
     letter-spacing: 2px;
     color: #7e8583;
 }
@@ -722,8 +715,7 @@ em {
     gap: 13px;
     flex-wrap: wrap;
     font:
-        9px Arial,
-        sans-serif;
+        9px var(--font-main);
     letter-spacing: 1.5px;
     color: var(--gold);
 }
@@ -737,8 +729,7 @@ em {
 }
 .monster-en {
     font:
-        clamp(30px, 3.3vw, 50px) Georgia,
-        serif;
+        clamp(30px, 3.3vw, 50px) var(--font-main);
     letter-spacing: 3px;
     margin-top: 20px;
     color: #e8dcc1;
@@ -777,8 +768,7 @@ em {
 }
 .stats strong {
     font:
-        30px Georgia,
-        serif;
+        30px var(--font-main);
     color: var(--gold);
 }
 .skill {
@@ -876,8 +866,7 @@ em {
     display: block;
     text-align: center;
     font:
-        8px Arial,
-        sans-serif;
+        8px var(--font-main);
     letter-spacing: 3px;
     color: #91938c;
     margin-top: 16px;
@@ -892,8 +881,7 @@ em {
 }
 .guide-step > span {
     font:
-        21px Georgia,
-        serif;
+        21px var(--font-main);
     color: #66716e;
 }
 .guide-step h3 {
@@ -970,8 +958,7 @@ em {
 }
 .front-card small {
     font:
-        6px Arial,
-        sans-serif;
+        6px var(--font-main);
     letter-spacing: 1.3px;
     color: var(--gold);
     margin-top: 15px;
@@ -988,8 +975,7 @@ em {
     right: 25px;
     bottom: 20px;
     font:
-        8px Arial,
-        sans-serif;
+        8px var(--font-main);
     letter-spacing: 3px;
     color: #8599ad;
 }
@@ -1028,8 +1014,7 @@ em {
 }
 .media-item span {
     font:
-        8px Arial,
-        sans-serif;
+        8px var(--font-main);
     letter-spacing: 2px;
     color: var(--gold);
     display: flex;
@@ -1038,8 +1023,7 @@ em {
 }
 .media-item b {
     font:
-        22px Arial,
-        sans-serif;
+        22px var(--font-main);
 }
 .media-item h3 {
     font-weight: 400;
@@ -1084,7 +1068,7 @@ em {
     position: absolute;
     right: 5px;
     color: var(--gold);
-    font: 20px Arial;
+    font: 20px var(--font-main);
 }
 .faq details[open] summary:after {
     content: '−';
