@@ -145,6 +145,21 @@ selectAll('.header-start').forEach(button => {
         star.style.setProperty('--duration', (2.8 + (i % 4) * .55) + 's');
         sparkles.append(star);
     });
+    // 별빛과 별도로 아래에서 위로 흐르는 금빛 입자를 순환시킵니다.
+    [
+        [6, 2, 0.2], [15, 3, 2.9], [24, 2, 1.4], [31, 3, 3.7],
+        [40, 2, 2.2], [48, 2, 0.7], [57, 3, 3.2], [65, 2, 1.6],
+        [76, 3, 0.4], [84, 2, 2.6], [92, 3, 1.1], [97, 2, 3.5]
+    ].forEach(([x, size, delay], i) => {
+        const mote = document.createElement('i');
+        mote.className = 'start-flow';
+        mote.style.setProperty('--x', x + '%');
+        mote.style.setProperty('--s', size + 'px');
+        mote.style.setProperty('--drift', (i % 2 === 0 ? 8 : -6) + 'px');
+        mote.style.setProperty('--delay', -delay + 's');
+        mote.style.setProperty('--duration', (3.1 + (i % 4) * .47) + 's');
+        sparkles.append(mote);
+    });
     button.append(sparkles);
 });
 function updateLogin() {
