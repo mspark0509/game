@@ -28,8 +28,8 @@
                 ><a aria-current="page" href="guide.html">게임 가이드</a><a href="events.html">이벤트</a>
             </nav>
             <div class="header-actions">
-                <button class="login-link" data-login="">로그인 <span>↗</span></button
-                ><button class="button gold header-start" data-start="">게임 시작 <span aria-hidden="true">↗</span></button
+                <button class="login-link" data-login="">로그인</button
+                ><button class="button gold header-start" data-start="">게임 시작</button
                 ><button
                     aria-controls="navigation"
                     aria-expanded="false"
@@ -220,6 +220,16 @@
             </div>
             <button aria-label="맨 위로" class="back-top">↑</button>
         </footer>
+        <dialog id="start-login-modal" aria-labelledby="start-login-title" aria-describedby="start-login-description">
+            <button class="modal-close" type="button" aria-label="닫기">×</button>
+            <p class="eyebrow">ARCANA</p>
+            <h2 id="start-login-title">로그인이 필요합니다.</h2>
+            <p id="start-login-description">소환사님의 계정으로 로그인한 뒤 전장에 진입할 수 있습니다.</p>
+            <div class="login-dialog-actions">
+                <button class="button outline" type="button" id="cancel-login">취소</button>
+                <a class="button gold" id="go-login" href="login.html">로그인</a>
+            </div>
+        </dialog>
         <dialog aria-labelledby="content-title" id="content-modal">
             <button aria-label="닫기" class="modal-close">×</button>
             <p class="eyebrow" id="content-category">ARCANA ARCHIVE</p>

@@ -35,4 +35,3 @@ images/event-chest.png: 내장 이미지 생성. 목재 책상과 작은 황동 
 
 images/story-center.png: 내장 이미지 생성. 중앙 정렬 문구용으로 중앙에 어두운 여백을 둔 조용한 석재 안뜰, 양쪽 기둥과 작은 푸른 수정·금빛 등불.
 
-- images/hero-maintenance.gif: 기존 hero-keyart.png에서 파생된 부드러운 카메라 줌/이동 루프.

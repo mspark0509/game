@@ -5,15 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>전장 점검 | ARCANA</title>
     <link href="icons/emblem.svg" rel="icon">
-    <link rel="preload" as="image" href="images/hero-maintenance.gif">
+    <link rel="preload" as="image" href="images/hero-keyart.png">
     <link href="css/common.css" rel="stylesheet">
     <link href="css/typography.css" rel="stylesheet">
     <link href="css/auth.css" rel="stylesheet">
     <script defer src="js/auth.js"></script>
     <script defer src="js/maintenance.js"></script>
+    <script defer src="js/battle-scene.js"></script>
 </head>
 <body class="loading-page">
     <main class="loading-main">
+        <div class="battle-scene" aria-hidden="true">
+            <canvas id="battle-art"></canvas>
+            <div class="battle-ambient"></div>
+            <canvas id="battle-particles"></canvas>
+        </div>
         <section class="maintenance-box" id="battle-loading" aria-live="polite">
             <img src="icons/emblem.svg" alt="" class="maintenance-emblem">
             <p class="eyebrow">ENTERING THE RIFT</p>

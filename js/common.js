@@ -115,10 +115,8 @@ function loginPage() {
 }
 function startGame() {
     if (!ArcanaAuth.isLoggedIn()) {
-        content('로그인이 필요합니다.', 'ARCANA',
-            '<p>소환사님의 계정으로 로그인한 뒤 전장에 진입할 수 있습니다.</p>' +
-            '<a class="button gold full" id="go-login">로그인하기 <span aria-hidden="true">↗</span></a>');
         select('#go-login').href = loginPage();
+        openModal('start-login-modal');
         return;
     }
     selectAll('[data-start]').forEach((b) => { b.disabled = true; });
@@ -126,10 +124,33 @@ function startGame() {
     setTimeout(() => location.assign('maintenance.html'), 900);
 }
 selectAll('[data-start]').forEach((b) => b.addEventListener('click', startGame));
+select('#cancel-login')?.addEventListener('click', () => select('#start-login-modal').close());
+
+// 입자마다 크기, 광량과 반짝이는 시점을 달리해 별빛처럼 표현합니다.
+selectAll('.header-start').forEach(button => {
+    const sparkles = document.createElement('span');
+    sparkles.className = 'start-sparkles';
+    sparkles.setAttribute('aria-hidden', 'true');
+    [
+        [10, 23, 3, 0.2], [20, 75, 5, 1.8], [35, 15, 3, 2.9],
+        [52, 81, 4, 0.7], [69, 18, 6, 1.3], [85, 70, 4, 2.4],
+        [93, 28, 3, 0.9], [8, 61, 4, 3.1], [77, 88, 2, 0.3]
+    ].forEach(([x, y, size, delay], i) => {
+        const star = document.createElement('i');
+        star.className = 'start-sparkle';
+        star.style.setProperty('--x', x + '%');
+        star.style.setProperty('--y', y + '%');
+        star.style.setProperty('--s', size + 'px');
+        star.style.setProperty('--delay', -delay + 's');
+        star.style.setProperty('--duration', (2.8 + (i % 4) * .55) + 's');
+        sparkles.append(star);
+    });
+    button.append(sparkles);
+});
 function updateLogin() {
     const loggedIn = ArcanaAuth.isLoggedIn();
     selectAll('[data-login]').forEach((b) => {
-        b.textContent = loggedIn ? '로그아웃' : '로그인 ↗';
+        b.textContent = loggedIn ? '로그아웃' : '로그인';
         b.title = loggedIn ? '체험 계정 로그아웃' : '로그인 페이지로 이동';
     });
 }
