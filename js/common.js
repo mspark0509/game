@@ -71,13 +71,23 @@ function selectMonster(index) {
     setText('skill-name', m.skill);
     setText('skill-description', m.effect);
     const image = select('#monster-image');
-    image.style.backgroundPosition = `${((index % 4) * 100) / 3}% ${Math.floor(index / 4) * 100}%`;
-    select('.monster-frame').style.height = '400px';
-    image.setAttribute('aria-label', m.title + ' 원화');
+    image.src = m.art;
+    image.alt = m.title + ' 원화';
+    image.dataset.character = String(index);
+    if (select('#monster-card-preview')) renderSelectedCard(m);
     selectAll('.monster-option').forEach((b, i) => {
         b.classList.toggle('active', i === index);
         b.setAttribute('aria-pressed', String(i === index));
     });
+    const track = select('.monster-select');
+    const active = track?.querySelector('.monster-option.active');
+    if (track && active) {
+        const left = active.getBoundingClientRect().left - track.getBoundingClientRect().left;
+        if (left < -1 || left + active.offsetWidth > track.clientWidth + 1) {
+            track.scrollTo({left: track.scrollLeft + left - (track.clientWidth - active.offsetWidth) / 2,
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        }
+    }
 }
 if (select('.monster-select'))
     monsters.forEach((m, i) => {
@@ -85,7 +95,7 @@ if (select('.monster-select'))
         b.type = 'button';
         b.className = 'monster-option';
         b.setAttribute('aria-label', m.name + ' 도감 보기');
-        b.innerHTML = `<span class="mini-art" aria-hidden="true" style="background-position:${((i % 4) * 100) / 3}% ${Math.floor(i / 4) * 100}%"></span><span>${m.name}</span>`;
+        b.innerHTML = `<img class="mini-art" src="${m.art}" alt="" loading="lazy" /><span>${m.name}</span>`;
         b.addEventListener('click', () => selectMonster(i));
         select('.monster-select')?.append(b);
     });
@@ -209,9 +219,9 @@ selectAll('[data-gallery]').forEach((b) =>
             );
         else
             content(
-                '일곱 존재의 탄생',
+                '열두 존재의 탄생',
                 'ORIGINAL GAME ART',
-                '<img src="images/monsters-refined.png" alt="새로 제작한 일곱 몬스터와 서약의 수정 아트"><p>제공된 원화의 형태와 색상을 참고해 몬스터 7종을 새로 제작했습니다. 도감에서 각 몬스터를 선택해 개별 이미지를 확인하세요.</p>'
+                '<p>원본 캐릭터의 형태와 색상을 바탕으로 재현한 열두 존재의 일러스트입니다.</p><div class="gallery-character-grid">' + monsters.map(m => `<a href="monsters.html?monster=${monsters.indexOf(m)}"><img src="${m.art}" alt="${m.name}"><span>${m.name}</span></a>`).join('') + '</div>'
             );
     })
 );

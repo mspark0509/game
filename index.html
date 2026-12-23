@@ -13,11 +13,15 @@
     <link href="css/common.css" rel="stylesheet" />
     <script defer src="data/game-data.js"></script>
     <script defer src="js/auth.js"></script>
+    <script defer src="js/cards.js"></script>
     <script defer src="js/common.js"></script>
     <link href="css/pages.css" rel="stylesheet" />
     <link href="css/typography.css" rel="stylesheet" />
     <link href="css/auth.css" rel="stylesheet" />
+    <link href="css/character-art.css" rel="stylesheet" />
     <script defer src="js/pages.js"></script>
+    <link href="css/hero-slider.css" rel="stylesheet" />
+    <script defer src="js/hero-slider.js"></script>
 </head>
 
 <body>
@@ -38,31 +42,100 @@
         </div>
     </header>
     <main id="main">
-        <section class="hero" id="home">
-            <div class="hero-shade"></div>
-            <div class="hero-inner">
-                <p class="eyebrow"><span></span> SEASON 01 · THE AWAKENING</p>
-                <p class="hero-kicker">잊혀진 신화가, 당신의 손에서 깨어난다.</p>
-                <h1>ARCANA</h1>
-                <p class="hero-subtitle">균열의 서약</p>
-                <div class="ornament"><i></i>◆<i></i></div>
-                <p class="hero-description">
-                    신을 넘어설 한 장의 카드.<br />운명을 뒤집을 당신만의 전략을 펼쳐보세요.
-                </p>
-                <div class="hero-buttons">
-                    <button class="button gold" data-start="">나의 서약 시작하기 <span>↗</span></button><button
-                        class="button outline" data-story="">
-                        <span class="play">▷</span> 세계관 살펴보기
-                    </button>
+        <section class="hero hero-carousel" id="home" role="region" aria-roledescription="캐러셀" aria-label="아르카나 메인 배너">
+                <div class="hero-slides" id="hero-slides">
+                    <article class="hero-slide is-active" id="hero-slide-1" role="group" aria-roledescription="슬라이드" aria-label="1 / 4 · 첫 번째 균열" data-label="첫 번째 균열">
+                    <div class="hero-shade"></div>
+                    <div class="hero-inner">
+                        <p class="eyebrow"><span></span> SEASON 01 · THE AWAKENING</p>
+                        <p class="hero-kicker">잊혀진 신화가, 당신의 손에서 깨어난다.</p>
+                        <h1>ARCANA</h1>
+                        <p class="hero-subtitle">균열의 서약</p>
+                        <div class="ornament"><i></i>◆<i></i></div>
+                        <p class="hero-description">
+                            신을 넘어설 한 장의 카드.<br />운명을 뒤집을 당신만의 전략을 펼쳐보세요.
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="button gold" data-start="">나의 서약 시작하기 <span>↗</span></button
+                            ><button class="button outline" data-story="">
+                                <span class="play">▷</span> 세계관 살펴보기
+                            </button>
+                        </div>
+                        <p class="platform">ORIGINAL FANTASY CARD GAME <span>✦</span> WEB CONCEPT</p>
+                    </div>
+                    </article>
+                    <article class="hero-slide hero-story-slide hero-solar" id="hero-slide-2" role="group" aria-roledescription="슬라이드" aria-label="2 / 4 · 태양의 전쟁" data-label="태양의 전쟁" aria-hidden="true" inert>
+                        <img class="hero-art" src="images/hero-sunfall.webp" alt="태양의 성역과 잿빛 전장 위에 떠오르는 황금의 집행자" width="1672" height="941" decoding="sync" />
+                        <div class="hero-shade"></div>
+                        <div class="hero-inner">
+                            <div class="hero-story-copy">
+                                <p class="eyebrow"><span></span> CHAPTER 02 · THE SUNFALL WAR</p>
+                                <p class="hero-kicker">봉인이 깨어진 붉은 새벽</p>
+                                <h2 class="hero-story-title">잿빛 왕국에<br />다시 뜨는 태양</h2>
+                                <div class="ornament"><i></i>◆<i></i></div>
+                                <p class="hero-description">꺼져 가던 봉인이 붉은 새벽과 함께 깨어났다.<br />무너진 왕국의 마지막 불꽃이 전장의 운명을 가른다.</p>
+                                <div class="hero-buttons">
+                                    <button class="button gold" data-start="">나의 서약 시작하기 <span>↗</span></button>
+                                    <button class="button outline" data-hero-story="solar">전쟁 기록 읽기 <span>↗</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="hero-slide hero-story-slide hero-verdant" id="hero-slide-3" role="group" aria-roledescription="슬라이드" aria-label="3 / 4 · 깨어난 숲" data-label="깨어난 숲" aria-hidden="true" inert>
+                        <img class="hero-art" src="images/hero-verdant.webp" alt="고대 숲에 잠식된 전쟁 요새와 녹빛 추적자" width="1671" height="941" decoding="sync" />
+                        <div class="hero-shade"></div>
+                        <div class="hero-inner">
+                            <div class="hero-story-copy">
+                                <p class="eyebrow"><span></span> CHAPTER 03 · THE WILD FRONTIER</p>
+                                <p class="hero-kicker">잊혀진 전선에서 시작된 새로운 서약</p>
+                                <h2 class="hero-story-title">침묵의 숲,<br />되살아난 전선</h2>
+                                <div class="ornament"><i></i>◆<i></i></div>
+                                <p class="hero-description">버려진 성벽 위로 뿌리가 자라고, 숲의 의지가 깨어난다.<br />오래된 전쟁의 흔적을 따라 새로운 생명이 길을 연다.</p>
+                                <div class="hero-buttons">
+                                    <button class="button gold" data-start="">나의 서약 시작하기 <span>↗</span></button>
+                                    <button class="button outline" data-hero-story="verdant">전쟁 기록 읽기 <span>↗</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="hero-slide hero-story-slide hero-bastion" id="hero-slide-4" role="group" aria-roledescription="슬라이드" aria-label="4 / 4 · 최후의 방어선" data-label="최후의 방어선" aria-hidden="true" inert>
+                        <img class="hero-art" src="images/hero-bastion.webp" alt="폭풍의 산악 요새에서 하늘을 지키는 그리폰과 성벽을 사수하는 아이언혼" width="1672" height="941" decoding="sync" />
+                        <div class="hero-shade"></div>
+                        <div class="hero-inner">
+                            <div class="hero-story-copy">
+                                <p class="eyebrow"><span></span> CHAPTER 04 · THE LAST BASTION</p>
+                                <p class="hero-kicker">무너질 수 없는 일곱 왕국의 방어선</p>
+                                <h2 class="hero-story-title">하늘과 대지가<br />맞닿는 전장</h2>
+                                <div class="ornament"><i></i>◆<i></i></div>
+                                <p class="hero-description">거친 폭풍 속 마지막 성채를 지키는 두 힘.<br />하늘의 눈과 대지의 의지가 하나의 서약으로 맞선다.</p>
+                                <div class="hero-buttons">
+                                    <button class="button gold" data-start="">나의 서약 시작하기 <span>↗</span></button>
+                                    <button class="button outline" data-hero-story="bastion">전쟁 기록 읽기 <span>↗</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <p class="platform">ORIGINAL FANTASY CARD GAME <span>✦</span> WEB CONCEPT</p>
-            </div>
-            <div class="hero-bottom">
-                <a class="scroll-cue" href="#news"><span>↓</span> SCROLL TO EXPLORE</a>
-                <div class="season-indicator"><b>01</b><i></i><span>첫 번째 균열</span></div>
-                <span class="hero-caption">THE OATH IS YOURS TO MAKE.</span>
-            </div>
-        </section>
+                <div class="hero-bottom">
+                    <a class="scroll-cue" href="#news"><span>↓</span> SCROLL TO EXPLORE</a>
+                    <div class="hero-carousel-controls" role="group" aria-label="배너 조작">
+                        <button class="hero-nav-button" id="hero-prev" type="button" aria-label="이전 배너">‹</button>
+                        <div class="hero-pagination">
+                            <div class="hero-slide-counter"><b id="hero-current-number">01</b><span> / 04</span><span class="hero-current-label" id="hero-current-label">첫 번째 균열</span></div>
+                            <div class="hero-dots" aria-label="배너 선택">
+                                <button type="button" data-hero-index="0" aria-label="1번 배너, 첫 번째 균열" aria-current="true"></button>
+                                <button type="button" data-hero-index="1" aria-label="2번 배너, 태양의 전쟁"></button>
+                                <button type="button" data-hero-index="2" aria-label="3번 배너, 깨어난 숲"></button>
+                                <button type="button" data-hero-index="3" aria-label="4번 배너, 최후의 방어선"></button>
+                            </div>
+                        </div>
+                        <button class="hero-nav-button" id="hero-next" type="button" aria-label="다음 배너">›</button>
+                        <button class="hero-nav-button hero-play-button" id="hero-play" type="button" aria-label="배너 자동 전환 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+                    </div>
+                    <span class="hero-caption">THE OATH IS YOURS TO MAKE.</span>
+                </div>
+                <p class="hero-screen-reader" id="hero-slide-status" aria-live="off"></p>
+            </section>
         <div class="notice">
             <div>
                 <span class="tag">NOTICE</span><button data-article="0">
@@ -123,7 +196,7 @@
             <div class="story-bg"></div>
             <div class="story-content">
                 <p class="eyebrow">A WORLD BEYOND THE RIFT</p>
-                <h2>무너진 세계.<br />다시 쓰는 <em>운명.</em></h2>
+                <h2>무너진 세계<br />다시 쓰는 <em>운명</em></h2>
                 <p>
                     하나의 서약으로 이어졌던 일곱 왕국. 봉인이 깨진 날, 빛과 어둠의 경계가
                     무너졌습니다.
@@ -146,7 +219,7 @@
                         서로 다른 힘, 무한한 조합. 당신과 함께할 존재를 만나보세요.
                     </p>
                 </div>
-                <span class="section-number">01 — 07</span>
+                <span class="section-number">01 — 12</span>
             </div>
             <div class="monster-stage">
                 <div class="monster-visual">
@@ -156,9 +229,10 @@
                                 <circle cx="10" cy="10" r="6" />
                                 <path d="m15 15 6 6M10 7v6M7 10h6" />
                             </svg></span>
-                        <div aria-label="황금 갑옷과 하얀 날개를 가진 세라피온" class="sprite" id="monster-image" role="img"></div>
+                        <img class="sprite" id="monster-image" src="images/characters/seraphion.webp" alt="서약의 수호자, 세라피온 원화" width="810" height="1080" />
                     </div>
-                    <span class="visual-caption">REFINED MONSTER ARTWORK</span>
+                    <button id="monster-card-preview" class="monster-card-preview" type="button" hidden aria-label="카드 상세 보기"></button>
+                    <div class="art-view-switch" role="group" aria-label="캐릭터 표시 방식"><button type="button" data-view="art" aria-pressed="true">원화 보기</button><button type="button" data-view="card" aria-pressed="false">카드 보기</button></div>
                 </div>
                 <div class="monster-copy">
                     <div class="monster-badges">
@@ -185,7 +259,11 @@
                     <p class="concept-note">도감 이름과 능력치는 웹사이트를 위한 창작 설정입니다.</p>
                 </div>
             </div>
-            <div aria-label="몬스터 선택" class="monster-select" role="group"></div>
+            <div class="monster-carousel" aria-label="몬스터 목록">
+                <button type="button" class="monster-carousel-arrow" data-monster-prev aria-label="이전 몬스터 목록">‹</button>
+                <div aria-label="몬스터 선택, 좌우로 드래그하거나 화살표를 사용하세요" class="monster-select" role="group" tabindex="0"></div>
+                <button type="button" class="monster-carousel-arrow" data-monster-next aria-label="다음 몬스터 목록">›</button>
+            </div>
             <a class="section-page-link" href="monsters.html">몬스터 도감 전체 보기 ↗</a>
         </section>
         <section class="guide section" id="guide">
@@ -199,10 +277,10 @@
                 </p>
             </div>
             <div class="guide-layout">
-                <div class="battle-preview">
-                    <div aria-label="사용자가 제작한 카드게임 전장" class="battle-image" role="img"></div>
-                    <span>ORIGINAL GAME CONCEPT</span>
-                </div>
+                <figure class="battle-preview static-battle-preview">
+                    <img src="images/gameplay-table.png" alt="카드가 배치된 아르카나 전장 콘셉트 화면" width="1920" height="1080" loading="lazy" />
+                    <figcaption>아르카나 · 게임 화면 콘셉트</figcaption>
+                </figure>
                 <div class="guide-steps">
                     <button aria-expanded="true" class="guide-step active" data-step="0">
                         <span>01</span>
@@ -242,8 +320,8 @@
                     <p class="eyebrow">THE FIRST COVENANT</p>
                     <h2>당신의 첫 번째 서약을<br />기다립니다.</h2>
                     <p>
-                        선호하는 속성을 선택하고, 당신과 어울리는<br />첫 번째 소환사를 위한 추천 카드를
-                        만나보세요.
+                        선호하는 속성을 선택하고, 당신과 어울리는 <br />
+                        첫 번째 추천 카드를 만나보세요.
                     </p>
                     <button class="button gold" id="affinity-open">
                         나의 시작 카드 찾기 <span>↗</span>
@@ -276,9 +354,9 @@
                     <span>KEY VISUAL <b>↗</b></span>
                     <h3>균열 너머의 빛</h3>
                 </button><button class="media-item media-original" data-gallery="original">
-                    <div class="gallery-sprite"></div>
+                    <img class="gallery-sprite" src="images/characters/solaris.webp" alt="" loading="lazy" />
                     <span>REFINED ART <b>↗</b></span>
-                    <h3>일곱 존재의 탄생</h3>
+                    <h3>열두 존재의 탄생</h3>
                 </button>
             </div>
         </section>

@@ -2,6 +2,7 @@
 
 const monsters = [
     {
+        art: 'images/characters/seraphion.webp',
         name: '세라피온',
         title: '서약의 수호자, 세라피온',
         en: 'SERAPHION',
@@ -16,6 +17,7 @@ const monsters = [
         effect: '소환 시, 아군 전체에 보호막을 부여합니다.'
     },
     {
+        art: 'images/characters/sea-slug.webp',
         name: '씨 슬러그',
         title: '심연의 속삭임, 씨 슬러그',
         en: 'SEA SLUG',
@@ -30,6 +32,7 @@ const monsters = [
         effect: '상대 몬스터 하나의 다음 공격을 지연시킵니다.'
     },
     {
+        art: 'images/characters/ironhorn.webp',
         name: '아이언혼',
         title: '강철의 돌격대장, 아이언혼',
         en: 'IRONHORN',
@@ -44,6 +47,7 @@ const monsters = [
         effect: '첫 공격 시, 추가 피해를 입힙니다.'
     },
     {
+        art: 'images/characters/griffin.webp',
         name: '그리폰',
         title: '창공의 감시자, 그리폰',
         en: 'GRIFFIN',
@@ -58,6 +62,7 @@ const monsters = [
         effect: '소환한 턴에 약화된 적을 공격할 수 있습니다.'
     },
     {
+        art: 'images/characters/verdant.webp',
         name: '베르단트',
         title: '녹빛의 추적자, 베르단트',
         en: 'VERDANT',
@@ -67,11 +72,12 @@ const monsters = [
         attack: 5,
         health: 4,
         description:
-            '고대 숲에서 태어난 날렵한 사냥꾼. 날카로운 녹색 날개와 연속 공격으로 작은 기회를 커다란 승리로 이어갑니다.',
+            '고대 숲에서 태어난 날렵한 사냥꾼. 날카로운 녹색 날개와 긴 생체 병기로 작은 기회를 커다란 승리로 이어갑니다.',
         skill: '연쇄 사냥',
         effect: '다른 자연 속성 몬스터가 있으면 공격력이 증가합니다.'
     },
     {
+        art: 'images/characters/drakaris.webp',
         name: '드라카리스',
         title: '황혼의 지배자, 드라카리스',
         en: 'DRAKARIS',
@@ -86,6 +92,7 @@ const monsters = [
         effect: '상대 전열의 모든 몬스터에게 피해를 입힙니다.'
     },
     {
+        art: 'images/characters/solaris.webp',
         name: '솔라리스',
         title: '태양의 집행자, 솔라리스',
         en: 'SOLARIS',
@@ -98,6 +105,76 @@ const monsters = [
             '황금빛 성운을 두른 신비로운 존재. 태양의 정수를 모아 결정적인 순간에 전장을 뒤집는 강력한 힘을 발산합니다.',
         skill: '태양의 심판',
         effect: '아군이 사용한 빛 속성 카드 수에 따라 피해가 증가합니다.'
+    },
+    {
+        art: 'images/characters/aurelia.webp',
+        name: '아우렐리아',
+        title: '성광의 사제, 아우렐리아',
+        en: 'AURELIA',
+        element: '빛 / CELESTIAL',
+        rarity: 'EPIC',
+        cost: 5,
+        attack: 4,
+        health: 7,
+        description: '태양의 성역에서 빛의 서약을 이어받은 사제. 황금 지팡이와 성광으로 상처 입은 동료를 지킵니다.',
+        skill: '치유의 성광',
+        effect: '소환 시, 아군 하나의 생명력을 회복합니다.'
+    },
+    {
+        art: 'images/characters/noctis.webp',
+        name: '녹티스',
+        title: '밤의 집행자, 녹티스',
+        en: 'NOCTIS',
+        element: '어둠 / SHADOW',
+        rarity: 'EPIC',
+        cost: 7,
+        attack: 8,
+        health: 5,
+        description: '붉은 뿔과 어두운 갑주를 지닌 검객. 거대한 검으로 균열의 그림자를 베어 전열을 돌파합니다.',
+        skill: '흑야의 일격',
+        effect: '첫 공격 시, 방어가 약화된 적에게 추가 피해를 입힙니다.'
+    },
+    {
+        art: 'images/characters/hwaryeong.webp',
+        name: '화령',
+        title: '서풍의 궁수, 화령',
+        en: 'HWARYEONG',
+        element: '바람 / WIND',
+        rarity: 'RARE',
+        cost: 4,
+        attack: 5,
+        health: 4,
+        description: '붉은 띠와 흰 소매를 두른 명궁. 고요한 호흡으로 전장의 흐름을 읽고 가장 작은 틈을 겨눕니다.',
+        skill: '서풍의 화살',
+        effect: '소환 시, 지정한 적 하나에게 피해를 입힙니다.'
+    },
+    {
+        art: 'images/characters/stinger.webp',
+        name: '스팅거',
+        title: '폐허의 기계수, 스팅거',
+        en: 'STINGER',
+        element: '강철 / STEEL',
+        rarity: 'RARE',
+        cost: 5,
+        attack: 6,
+        health: 5,
+        description: '고대 공방에 남겨진 기계수. 휘어진 절단 집게와 분절된 꼬리로 전열을 무력화합니다.',
+        skill: '철갑 포획',
+        effect: '적 하나의 다음 공격력을 낮춥니다.'
+    },
+    {
+        art: 'images/characters/vespera.webp',
+        name: '베스페라',
+        title: '황금 군집의 파수꾼, 베스페라',
+        en: 'VESPERA',
+        element: '강철 / STEEL',
+        rarity: 'EPIC',
+        cost: 6,
+        attack: 5,
+        health: 8,
+        description: '황금색 기갑을 두른 비행 기계체. 예리한 금속 날개와 푸른 감응핵으로 아군 전열을 수호합니다.',
+        skill: '황금 방벽',
+        effect: '소환 시, 다른 강철 속성 아군 하나에게 보호막을 부여합니다.'
     }
 ];
 
@@ -110,7 +187,7 @@ const articles = [
     {
         title: '시즌 01 — 깨어나는 신화',
         category: 'UPDATE · THE AWAKENING',
-        html: '<img src="images/hero-keyart.png" alt="빛의 수호자와 심연의 몬스터가 대치하는 균열의 성역"><p>오랜 침묵을 깨고 첫 번째 균열이 열렸습니다. 무너진 성역에서 깨어난 세라피온과 심해의 기억을 품은 씨 슬러그. 당신은 어느 존재와 서약하시겠습니까?</p><h3>서로 다른 일곱 존재</h3><p>빛, 심연, 대지, 바람, 자연, 어둠, 태양. 각 속성은 서로 다른 전투 방식과 이야기를 지닙니다. 몬스터를 선택해 창작 설정과 원화를 함께 감상하세요.</p><p>※ 시즌명과 소개 내용은 이 웹사이트를 위한 가상 설정입니다.</p>'
+        html: '<img src="images/hero-keyart.png" alt="빛의 수호자와 심연의 몬스터가 대치하는 균열의 성역"><p>오랜 침묵을 깨고 첫 번째 균열이 열렸습니다. 무너진 성역에서 깨어난 세라피온과 심해의 기억을 품은 씨 슬러그. 당신은 어느 존재와 서약하시겠습니까?</p><h3>서로 다른 열두 존재</h3><p>빛, 심연, 대지, 바람, 자연, 어둠, 태양, 강철. 각 속성은 서로 다른 전투 방식과 이야기를 지닙니다. 몬스터를 선택해 창작 설정과 원화를 함께 감상하세요.</p><p>※ 시즌명과 소개 내용은 이 웹사이트를 위한 가상 설정입니다.</p>'
     },
     {
         title: '일곱 번의 서약',
@@ -125,6 +202,8 @@ const eventEntries = [
         title: '첫 서약의 선물',
         kicker: 'THE FIRST COVENANT',
         image: 'images/event-cards.png',
+        bannerTitle: ['운명을 여는', '첫 번째 서약'],
+        bannerDescription: '열두 존재 중 당신과 어울리는 시작 카드를 만나보세요.',
         description: '당신과 어울리는 시작 카드를 찾아보세요.',
         type: '시작 카드 추천',
         body: '빛의 수호, 심연의 제어, 자연의 연계. 가장 마음에 드는 힘을 선택하고 첫 번째 서약을 맺어보세요.',
@@ -141,6 +220,8 @@ const eventEntries = [
         title: '일곱 번의 서약',
         kicker: 'SEVEN DAYS, SEVEN OATHS',
         image: 'images/event-chest.png',
+        bannerTitle: ['일곱 번의 도전,', '하나의 서약'],
+        bannerDescription: '한 걸음씩 미션을 완성하며 당신만의 전략을 만들어 보세요.',
         description: '일곱 가지 작은 도전으로 전략을 완성하세요.',
         type: '전술 미션',
         body: '카드를 처음 고르는 순간부터 결정적인 한 수까지. 일곱 가지 미션으로 나만의 전투 방식을 천천히 정리해보세요.',
@@ -157,6 +238,8 @@ const eventEntries = [
         title: '나만의 덱 연구실',
         kicker: 'BUILD YOUR OWN STRATEGY',
         image: 'images/strategy-desk.png',
+        bannerTitle: ['한 장의 선택이', '전략이 되는 순간'],
+        bannerDescription: '다양한 속성과 능력을 조합해 새로운 덱을 구상해 보세요.',
         description: '서로 다른 힘을 조합하는 즐거움.',
         type: '덱 구성 챌린지',
         body: '한 속성에 집중하거나 여러 속성을 조합해보세요. 수호자, 공격수, 지원 역할을 함께 구성하면 새로운 가능성이 보입니다.',
@@ -173,12 +256,14 @@ const eventEntries = [
         title: '신화의 조각을 찾아서',
         kicker: 'DISCOVER THE ARCHIVE',
         image: 'images/archive-room.png',
-        description: '일곱 존재의 이야기 속으로 떠나는 탐험.',
+        bannerTitle: ['잊힌 신화를', '다시 만나는 여정'],
+        bannerDescription: '일곱 왕국과 열두 존재에 담긴 균열의 이야기를 탐험해 보세요.',
+        description: '열두 존재의 이야기 속으로 떠나는 탐험.',
         type: '세계관 탐험',
         body: '깨진 서약의 흔적은 각 존재의 이야기 속에 남아 있습니다. 일곱 왕국의 연대기를 읽고 가장 마음에 남는 몬스터를 찾아보세요.',
         steps: [
             '게임 소개에서 균열의 연대기를 읽습니다.',
-            '도감의 일곱 몬스터 이야기를 둘러봅니다.',
+            '도감의 열두 캐릭터 이야기를 둘러봅니다.',
             '가장 마음에 드는 몬스터 이미지를 확대해 감상합니다.'
         ],
         action: '세계관 탐험하기',

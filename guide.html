@@ -12,8 +12,10 @@
     <link href="css/pages.css" rel="stylesheet" />
     <link href="css/typography.css" rel="stylesheet" />
     <link href="css/auth.css" rel="stylesheet" />
+    <link href="css/character-art.css" rel="stylesheet" />
     <script defer src="data/game-data.js"></script>
     <script defer src="js/auth.js"></script>
+    <script defer src="js/cards.js"></script>
     <script defer src="js/common.js"></script>
     <script defer src="js/pages.js"></script>
 </head>
@@ -57,10 +59,10 @@
                 </p>
             </div>
             <div class="guide-layout">
-                <div class="battle-preview">
-                    <div aria-label="사용자가 제작한 카드게임 전장" class="battle-image" role="img"></div>
-                    <span>ORIGINAL GAME CONCEPT</span>
-                </div>
+                <figure class="battle-preview static-battle-preview">
+                    <img src="images/gameplay-table.png" alt="카드가 배치된 아르카나 전장 콘셉트 화면" width="1920" height="1080" loading="lazy" />
+                    <figcaption>아르카나 · 게임 화면 콘셉트</figcaption>
+                </figure>
                 <div class="guide-steps">
                     <button aria-expanded="true" class="guide-step active" data-step="0">
                         <span>01</span>
@@ -96,17 +98,9 @@
         <section class="section">
             <p class="eyebrow">UNDERSTAND YOUR CARD</p>
             <h2>한 장의 카드를 읽는 방법</h2>
+            <p class="section-description">앞면의 소환 비용과 등급, 능력치를 확인하세요. 전장에서 카드를 선택하면 상세 설명을 볼 수 있습니다.</p>
             <div class="card-guide">
-                <div class="example-card">
-                    <div class="atlas-art" style="--ax: 0%; --ay: 0%"></div>
-                    <span class="cost-token">10</span>
-                    <div>
-                        <small>LEGENDARY · 빛</small>
-                        <h3>세라피온</h3>
-                        <p>성역의 날개</p>
-                        <strong>ATK 8 <span>HP 12</span></strong>
-                    </div>
-                </div>
+                <div class="card-design-pair" id="card-design-pair"></div>
                 <div class="card-anatomy">
                     <article>
                         <b>01 / COST</b>
@@ -134,6 +128,10 @@
                     </article>
                 </div>
             </div>
+            <figure class="game-detail-figure">
+                <img src="images/gameplay-card-detail.webp" alt="전장 배경 위 씨 슬러그 카드와 능력치 설명을 표시한 게임 화면 콘셉트" width="1920" height="1080" loading="lazy" />
+                <figcaption>게임 내 카드를 선택했을 때 카드 설명과 공격력, 생명력이 표시되는 상세 화면입니다.</figcaption>
+            </figure>
         </section>
         <section class="section lore-band">
             <p class="eyebrow">A TURN TO REMEMBER</p>

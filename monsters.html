@@ -12,8 +12,10 @@
     <link href="css/pages.css" rel="stylesheet" />
     <link href="css/typography.css" rel="stylesheet" />
     <link href="css/auth.css" rel="stylesheet" />
+    <link href="css/character-art.css" rel="stylesheet" />
     <script defer src="data/game-data.js"></script>
     <script defer src="js/auth.js"></script>
+    <script defer src="js/cards.js"></script>
     <script defer src="js/common.js"></script>
     <script defer src="js/pages.js"></script>
 </head>
@@ -42,7 +44,7 @@
                 <div class="breadcrumb"><a href="index.html">HOME</a><span>/</span>MONSTERS</div>
                 <p class="eyebrow">ARCANA ARCHIVE / 03</p>
                 <h1>당신과 서약할 존재들</h1>
-                <p>빛과 심연, 대지와 바람. 일곱 신화의 힘을 탐험하세요.</p>
+                <p>빛과 심연, 대지와 바람. 다양한 신화의 힘을 탐험하세요.</p>
             </div>
             <span class="page-watermark">MONSTERS</span>
         </section>
@@ -55,7 +57,7 @@
                         서로 다른 힘, 무한한 조합. 당신과 함께할 존재를 만나보세요.
                     </p>
                 </div>
-                <span class="section-number">01 — 07</span>
+                <span class="section-number">01 — 12</span>
             </div>
             <div class="monster-stage">
                 <div class="monster-visual">
@@ -65,9 +67,10 @@
                                 <circle cx="10" cy="10" r="6" />
                                 <path d="m15 15 6 6M10 7v6M7 10h6" />
                             </svg></span>
-                        <div aria-label="황금 갑옷과 하얀 날개를 가진 세라피온" class="sprite" id="monster-image" role="img"></div>
+                        <img class="sprite" id="monster-image" src="images/characters/seraphion.webp" alt="서약의 수호자, 세라피온 원화" width="810" height="1080" />
                     </div>
-                    <span class="visual-caption">REFINED MONSTER ARTWORK</span>
+                    <button id="monster-card-preview" class="monster-card-preview" type="button" hidden aria-label="카드 상세 보기"></button>
+                    <div class="art-view-switch" role="group" aria-label="캐릭터 표시 방식"><button type="button" data-view="art" aria-pressed="true">원화 보기</button><button type="button" data-view="card" aria-pressed="false">카드 보기</button></div>
                 </div>
                 <div class="monster-copy">
                     <div class="monster-badges">
@@ -94,7 +97,11 @@
                     <p class="concept-note">도감 이름과 능력치는 웹사이트를 위한 창작 설정입니다.</p>
                 </div>
             </div>
-            <div aria-label="몬스터 선택" class="monster-select" role="group"></div>
+            <div class="monster-carousel" aria-label="몬스터 목록">
+                <button type="button" class="monster-carousel-arrow" data-monster-prev aria-label="이전 몬스터 목록">‹</button>
+                <div aria-label="몬스터 선택, 좌우로 드래그하거나 화살표를 사용하세요" class="monster-select" role="group" tabindex="0"></div>
+                <button type="button" class="monster-carousel-arrow" data-monster-next aria-label="다음 몬스터 목록">›</button>
+            </div>
         </section>
         <section class="event-section section" id="events">
             <div class="event-panel">
@@ -102,8 +109,8 @@
                     <p class="eyebrow">THE FIRST COVENANT</p>
                     <h2>당신의 첫 번째 서약을<br />기다립니다.</h2>
                     <p>
-                        선호하는 속성을 선택하고, 당신과 어울리는<br />첫 번째 소환사를 위한 추천 카드를
-                        만나보세요.
+                        선호하는 속성을 선택하고, 당신과 어울리는 <br />
+                        첫 번째 추천 카드를 만나보세요.
                     </p>
                     <button class="button gold" id="affinity-open">
                         나의 시작 카드 찾기 <span>↗</span>
@@ -123,8 +130,8 @@
         <section class="section roster">
             <div class="section-head">
                 <div>
-                    <p class="eyebrow">THE SEVEN LEGENDS</p>
-                    <h2>일곱 존재의 기록</h2>
+                    <p class="eyebrow">THE TWELVE LEGENDS</p>
+                    <h2>열두 존재의 기록</h2>
                 </div>
                 <span class="section-description">카드를 선택하면 위 도감에서 자세히 볼 수 있습니다.</span>
             </div>

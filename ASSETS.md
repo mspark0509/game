@@ -7,7 +7,7 @@ https://tfd.nexon.com/ko/main
 
 ## 원화
 images/monster-source.jpg: 사용자가 제공한 KakaoTalk_20261109_153316171_02.jpg.
-원본을 수정하지 않고 CSS sprite 방식으로 카드 화면과 몬스터 영역을 표시합니다.
+이전 버전의 참고 원본이며, 현재 몬스터와 카드에는 개별 WebP 원화를 표시합니다.
 원본 이미지에는 하단 제작자 표기가 포함되어 있으며 사이트 화면에서는 해당 영역을 표시하지 않습니다.
 
 ## 메인 일러스트
@@ -16,8 +16,8 @@ images/hero-keyart.png: 내장 이미지 생성 도구로 생성. 제공된 몬�
 
 ## 아이콘·폰트
 icons/emblem.svg 및 icons/spark.svg: 이번 페이지에 맞춰 작성한 SVG.
-카드 뒷면과 장식: CSS로 제작.
-폰트: 시스템 맑은 고딕 / Apple SD Gothic Neo / Arial, 영문 디스플레이 Georgia.
+카드 앞면 프레임·등급 보석·뒷면: 이미지 에셋 사용.
+폰트: Pretendard, Cormorant Garamond, Cinzel (웹 UI), 카드 내부 영문 Georgia 계열 세리프.
 외부 폰트 서버, 이미지 핫링크, 외부 JavaScript 라이브러리에 의존하지 않습니다.
 
 ## 확장판 몬스터 이미지
@@ -35,3 +35,41 @@ images/event-chest.png: 내장 이미지 생성. 목재 책상과 작은 황동 
 
 images/story-center.png: 내장 이미지 생성. 중앙 정렬 문구용으로 중앙에 어두운 여백을 둔 조용한 석재 안뜰, 양쪽 기둥과 작은 푸른 수정·금빛 등불.
 
+
+## 최신 캐릭터 개별 원화 및 카드
+`images/원본 그림/`은 사용자가 제공한 원본입니다. 원화의 구도와 재질을 검토하고, 내장 이미지 생성으로 12종의 캐릭터를 각각 제작했습니다. 전체 원화 표시를 위해 단일 스프라이트를 사용하지 않습니다.
+| 원본 파일 | 사이트 사용 이미지 | 캐릭터 |
+| --- | --- | --- |
+| 캐픽터_포징_A.jpg | characters/seraphion.webp | 세라피온 |
+| 5.jpg | characters/sea-slug.webp | 씨 슬러그 |
+| 7.jpg | characters/ironhorn.webp | 아이언혼 |
+| 4.jpg | characters/griffin.webp | 그리폰 |
+| 6.jpg | characters/verdant.webp | 베르단트 |
+| 3.jpg | characters/drakaris.webp | 드라카리스 |
+| 2.jpg | characters/solaris.webp | 솔라리스 |
+| 1.jpg | characters/aurelia.webp | 아우렐리아 (임시) |
+| 캐픽터_포징_B.jpg | characters/noctis.webp | 녹티스 (임시) |
+| 캐픽터_포징_C3.jpg | characters/hwaryeong.webp | 화령 (임시) |
+| 8.jpg 좌측 | characters/stinger.webp | 스팅거 (임시) |
+| 8.jpg 우측 | characters/vespera.webp | 베스페라 (임시) |
+
+- `hero-sunfall.webp`: 솔라리스의 최신 개별 원화 기반, 일식과 황금빛 성역 폐허.
+- `hero-verdant.webp`: 베르단트의 최신 개별 원화 기반, 생체 병기와 뿌리로 잠식된 요새.
+- `hero-bastion.webp`: 그리폰과 아이언혼의 최신 개별 원화 기반, 폭풍의 산악 방어선.
+- `card-back.webp`: 사용자 제공 카드 뒷면 원화의 금빛 날개·푸른 보석·금속 프레임을 유지하여 이미지 생성. 기존 ARCANA 워드마크로 변경.
+- `gameplay-card-detail.webp`, `gameplay-board.webp`: 기존 전장 원본에 새 카드와 영문 세리프 상세 정보를 구성한 정적 콘셉트 이미지 / 이전 버전 전장 UI 캡처(현재 미사용).
+- 기존 `hero-keyart.png`, `hero-maintenance.gif`, 서브 페이지 배경, 첫 이벤트를 제외한 이벤트 배너, `gameplay-table.png`, 이전 `monster-source.jpg` 및 `monsters-refined.png`는 삭제하거나 덮어쓰지 않았습니다.
+- 새 캐릭터 원화와 추가 배너는 WebP 최적화 처리했습니다. 게임 화면 참고 이미지와 카드 디자인 참고 이미지의 원본은 `images/원본 그림/`에 저장했습니다.
+
+## 원화 확대 및 카드 프레임 보강
+- `characters/*.webp`: 사용자 제공 원본 그림을 참고해 처음 제작한 12종 개별 WebP 원화로 복원했습니다.
+- `card-parts/front-frame.png`: 사용자 앞면 시안을 참고한 투명 PNG 프레임(비용 보석, 곡선 이름띠, 설명 패널 포함). 등급별 색상은 CSS 필터로 적용합니다.
+- `card-parts/rank-jewel.png`: 등급 표시용 금빛 장식·청색 보석 투명 PNG.
+- `card-back.webp`: 얇은 인쇄 카드 디자인, 금빛 날개·푸른 보석.
+- `event-cards.png`: 기존 첫 이벤트 배너를 새 카드 뒷면과 얇은 종이 카드 형태로 재작업했습니다.
+- `gameplay-card-detail.webp`: 기존 gameplay-table.png 위에 동일한 카드 프레임과 현재 사이트 수치를 사용해 제작한 영문 상세 화면 정적 이미지.
+
+## 메인 배너 최신 개편
+- `hero-sunfall.webp`, `hero-verdant.webp`, `hero-bastion.webp`: 기존 첫 번째 배너의 영화적 분위기와 원본에 맞춰 제작한 캐릭터 디자인을 참고해 첫 번째 배너의 캐릭터와 배경 비율을 기준으로 전신과 주변 전장이 함께 보이도록 새로 제작했습니다. 베르단트의 총은 원본 6.jpg와 개별 캐릭터 원화를 함께 참조했습니다. 배너 3장은 약 1672×941px 생성 원본 크기를 유지한 고품질 WebP입니다.
+- 첫 메인 배너 `hero-keyart.png`는 이전과 바이트 단위로 동일합니다.
+- `gameplay-card-detail.webp`는 기존 정적 전장 배경에 복원된 씨 슬러그 카드 원화를 반영하여 다시 렌더링했습니다.

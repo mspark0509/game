@@ -200,8 +200,8 @@
 .sprite,
 .mini-art,
 .atlas-art {
-    background-image: url(../images/monsters-refined.png);
-    background-size: 400% 200%;
+    background-image: none;
+    background-size: contain;
     background-repeat: no-repeat;
     background-position: var(--ax, 0%) var(--ay, 0%);
 }
@@ -438,7 +438,7 @@
 }
 
 .gallery-sprite {
-    background: url(../images/monsters-refined.png) 66.666% 100%/400% 200%;
+    background: none;
     inset: auto;
     width: 225px;
     height: 300px;
@@ -654,8 +654,8 @@
     aspect-ratio: 3/4;
     max-height: 70svh;
     margin: auto;
-    background-image: url(../images/monsters-refined.png);
-    background-size: 400% 200%;
+    background-image: none;
+    background-size: contain;
     background-repeat: no-repeat;
 }
 
@@ -1049,5 +1049,225 @@
     .page-about .story-foot {
         gap: 10px;
         font-size: 7px;
+    }
+}
+/* Event detail poster: live, readable type over each existing campaign artwork. */
+.event-detail .event-detail-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 360px;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 35px;
+    padding: clamp(28px, 5.5%, 64px);
+    background: #091625;
+    border: 1px solid #c9ad7440;
+    container-type: inline-size;
+}
+
+.event-detail .event-detail-banner .event-detail-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+.event-detail .event-detail-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #08101caa, #08101c50 39%, #08101c00 68%);
+    pointer-events: none;
+}
+
+.event-detail .event-detail-banner-copy {
+    width: min(51%, 510px);
+    position: relative;
+}
+
+.event-detail .event-detail-banner .event-detail-banner-kicker {
+    margin: 0 0 20px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.45;
+}
+
+.event-detail .event-detail-banner .event-detail-banner-title {
+    margin: 0 0 24px;
+    font-size: clamp(30px, 5.2cqi, 50px);
+    font-weight: 600;
+    line-height: 1.26;
+    letter-spacing: -1.5px;
+    color: var(--white);
+    text-shadow: 0 2px 18px #0006;
+    word-break: keep-all;
+}
+
+.event-detail .event-detail-banner .event-detail-banner-description {
+    max-width: 340px;
+    margin: 0;
+    color: #d4dce0;
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 400;
+    word-break: keep-all;
+}
+
+/* First Covenant promo shared by the main page and the encyclopedia. */
+#events .event-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    min-height: 430px;
+    padding: clamp(42px, 5vw, 68px);
+    border: 1px solid #bca26a4d;
+    background:
+        linear-gradient(90deg, #08121ee8 0%, #08121eba 36%, #08121e23 73%, #08121e18),
+        url('../images/event-affinity-bg.webp') center / cover no-repeat,
+        #0b1420;
+    box-shadow: 0 18px 45px #0004;
+}
+
+#events .event-panel > div:first-child {
+    max-width: 100%;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+
+#events .event-panel h2 {
+    line-height: 1.32;
+    margin: 22px 0 26px;
+    word-break: keep-all;
+}
+
+#events .event-panel p:not(.eyebrow) {
+    color: #c4cbd0;
+    word-break: keep-all;
+}
+
+#events .event-panel .button {
+    margin-top: 28px;
+}
+
+#events .event-panel .event-card-group {
+    position: relative;
+    inset: auto;
+    min-height: 290px;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    min-width: 0;
+    pointer-events: none;
+    --promo-card-width: clamp(146px, 13.5vw, 218px);
+}
+
+#events .event-panel .event-card-group .card-back {
+    width: var(--promo-card-width);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    box-shadow: 0 18px 28px #02061088, 0 0 18px #cba04a20;
+}
+
+#events .event-panel .event-card-group .front-card {
+    position: relative;
+    transform: translate(18%, 1%) rotate(11deg);
+    z-index: 1;
+}
+
+#events .event-panel .event-card-group .side-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-83%, -57%) rotate(-14deg);
+    filter: brightness(.83);
+}
+
+#events .event-panel .event-label {
+    color: #a4b3c1;
+}
+
+@media (max-width: 1040px) {
+    #events .event-panel {
+        gap: 24px;
+        min-height: 390px;
+        padding: 40px;
+    }
+    #events .event-panel .event-card-group {
+        --promo-card-width: clamp(124px, 15vw, 170px);
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 767px) {
+    .event-detail .event-detail-banner {
+        min-height: 390px;
+        aspect-ratio: 4 / 5;
+        align-items: flex-end;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+    .event-detail .event-detail-banner .event-detail-visual {
+        height: 64%;
+        object-position: 78% center;
+    }
+    .event-detail .event-detail-banner::after {
+        background: linear-gradient(0deg, #08101c 0%, #08101c 28%, #08101cd9 40%, #08101c15 63%, transparent 84%);
+    }
+    .event-detail .event-detail-banner-copy {
+        width: 100%;
+    }
+    .event-detail .event-detail-banner .event-detail-banner-kicker {
+        font-size: 12px;
+        letter-spacing: 1.3px;
+        margin-bottom: 12px;
+    }
+    .event-detail .event-detail-banner .event-detail-banner-title {
+        font-size: clamp(26px, 7cqi, 32px);
+        letter-spacing: -.8px;
+        margin-bottom: 14px;
+    }
+    .event-detail .event-detail-banner .event-detail-banner-description {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    #events .event-panel {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        gap: 28px;
+        padding: 34px 26px 42px;
+        background:
+            linear-gradient(180deg, #08121eea 0%, #08121ecb 38%, #08121e28 74%, #08121e88 100%),
+            url('../images/event-affinity-bg.webp') 75% center / cover no-repeat,
+            #0b1420;
+    }
+    #events .event-panel h2 {
+        margin: 18px 0 20px;
+    }
+    #events .event-panel p:not(.eyebrow) br {
+        display: none;
+    }
+    #events .event-panel .event-card-group {
+        --promo-card-width: clamp(118px, 36vw, 158px);
+        min-height: 252px;
+    }
+    #events .event-panel .event-label {
+        right: 18px;
+        bottom: 15px;
+        font-size: 10px;
     }
 }
